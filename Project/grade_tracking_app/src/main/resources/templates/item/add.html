@@ -62,12 +62,6 @@
                 </p>
                 <p class="cd" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></p>
 
-                <p>
-                    <label>Percent (-1 if not yet marked):</label>
-                    <input type="number" step="any" th:field="*{percent}" />
-                </p>
-                <p class="cd" th:if="${#fields.hasErrors('percent')}" th:errors="*{percent}"></p>
-
                 <!-- Submit button -->
                 <button style="display:block;margin-top:24px!important" class="centered" th:text="#{label.submit}">Submit</button>
             </form>

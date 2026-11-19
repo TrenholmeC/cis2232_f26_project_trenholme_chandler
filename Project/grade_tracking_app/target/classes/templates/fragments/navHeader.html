@@ -19,6 +19,13 @@
     <div id="navbarBasicExample" class="navbar-menu">
         <div class="navbar-end">
             <div class="navbar-item has-dropdown is-hoverable">
+                <a th:href="@{/item}" href="/item/" class="accent navbar-link">Items</a>
+                <div class="accent-background navbar-dropdown">
+                    <a th:href="@{/item}" class="accent navbar-item">View</a>
+                    <a th:href="@{/item/add}" class="accent navbar-item">Add</a>
+                </div>
+            </div>
+            <div class="navbar-item has-dropdown is-hoverable">
                 <a th:href="@{/skillsassessmentsquashtechnical}" href="/skillsassessmentsquashtechnical/" class="accent navbar-link">Assessments</a>
                 <div class="accent-background navbar-dropdown">
                     <a th:href="@{/skillsassessmentsquashtechnical}" class="accent navbar-item">View</a>

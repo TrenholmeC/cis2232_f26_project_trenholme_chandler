@@ -37,9 +37,9 @@
                 <td th:text="${current.type}"></td>
                 <td th:text="${current.priority}"></td>
                 <td th:text="${current.maxScore}"></td>
-                <td th:text="${current.actScore}"></td>
+                <td th:text="${current.actScore lt 0 ? '-' : current.actScore}"></td>
                 <td th:text="${current.weight}"></td>
-                <td th:text="${current.percent}"></td>
+                <td th:text="${current.percent lt 0 ? '-' : #numbers.formatDecimal(current.percent * 100, 1, 0) + '%'}"></td>
 
                 <td class="text-center">
                     <div class="btn-group" role="group">
@@ -48,6 +48,7 @@
                             <i class="accent fas fa-edit"></i>
                         </a>
                         <a th:href="@{/item/delete/{id}(id=${current.id})}"
+                           onclick="return confirm('Are you sure you want to delete this item?');"
                            class="btn btn-sm btn-outline-danger" title="Delete">
                             <i class="accent fas fa-trash"></i>
                         </a>

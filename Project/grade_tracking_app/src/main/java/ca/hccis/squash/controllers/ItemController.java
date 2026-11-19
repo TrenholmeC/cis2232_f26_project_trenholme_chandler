@@ -123,6 +123,14 @@ public class ItemController {
             return "item/add";
         }
 
+        //Percent is derived from the marks achieved over the total marks, rather than entered
+        //directly. actScore of -1 means the item has not been marked yet.
+        if (item.getActScore() >= 0 && item.getMaxScore() > 0) {
+            item.setPercent(item.getActScore() / item.getMaxScore());
+        } else {
+            item.setPercent(-1f);
+        }
+
         _itemRepository.save(item);
         return "redirect:/item";
     }

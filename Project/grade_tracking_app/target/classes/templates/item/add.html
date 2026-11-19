@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="fragments/head :: head">
+        <title id="pageTitle" th:text="#{label.add.edit}">Label Add/Edit</title>
+    </head>
+    <body>
+        <nav th:replace="fragments/navHeader :: navbar"></nav>
+        <div class="container has-text-centered">
+            <h2 class="title is-2" th:if="${item.id != null}" th:text="#{label.edit.item}">label Edit</h2>
+            <h2 class="title is-2" th:if="${item.id == null}" th:text="#{label.add.item}">label Add</h2>
+
+            <form th:action="@{/item/submit}" th:object="${item}" method="post" class="wbb" style="display:inline-block;text-align:left!important">
+
+                <!-- Hidden ID field -->
+                <input type="hidden" th:field="*{id}" />
+
+                <p>
+                    <label>Due Date:</label>
+                    <input type="date" th:field="*{dueDate}" placeholder="YYYY-MM-DD" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></p>
+
+                <p>
+                    <label>Name:</label>
+                    <input type="text" th:field="*{name}" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+                <p>
+                    <label>Class Name:</label>
+                    <input type="text" th:field="*{className}" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('className')}" th:errors="*{className}"></p>
+
+                <p>
+                    <label>Type:</label>
+                    <input type="text" th:field="*{type}" placeholder="ASSIGNMENT, PROJECT, GROUP_PROJECT, QUIZ, TEST, EXAM" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+
+                <p>
+                    <label>Priority:</label>
+                    <input type="text" th:field="*{priority}" placeholder="HIGH, MODERATE, LOW" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></p>
+
+                <p>
+                    <label>Max Score:</label>
+                    <input type="number" step="any" th:field="*{maxScore}" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('maxScore')}" th:errors="*{maxScore}"></p>
+
+                <p>
+                    <label>Actual Score (-1 if not yet marked):</label>
+                    <input type="number" step="any" th:field="*{actScore}" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('actScore')}" th:errors="*{actScore}"></p>
+
+                <p>
+                    <label>Weight (0.0 - 1.0):</label>
+                    <input type="number" step="any" th:field="*{weight}" />
+                </p>
+                <p class="cd" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></p>
+
+                <!-- Submit button -->
+                <button style="display:block;margin-top:24px!important" class="centered" th:text="#{label.submit}">Submit</button>
+            </form>
+
+        </div>
+        <footer th:replace="fragments/footer :: footer"></footer>
+    </body>
+</html>
