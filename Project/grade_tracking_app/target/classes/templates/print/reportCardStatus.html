@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle" th:text="#{label.print.reportCard}">Print Report Card</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:text="#{label.print.reportCard}">Print Report Card</h2>
+
+    <p id="statusMessage">Checking print job status&hellip;</p>
+
+    <div id="imageContainer" style="display:none">
+        <p>Print confirmed!</p>
+        <img id="printImage" style="max-width:100%;border:1px solid #ccc"/>
+    </div>
+
+    <p>
+        <a th:href="@{/print/reportCard}">Submit another report card</a>
+    </p>
+</div>
+
+<script th:inline="javascript">
+    const jobId = /*[[${jobId}]]*/ '';
+    const pollUrl = /*[[@{/print/reportCard/poll/{jobId}(jobId=${jobId})}]]*/ '';
+    const printImageUrl = /*[[${printImageUrl}]]*/ '';
+
+    const SIMPLE_STATUS = {
+        P: 'Pending',
+        R: 'Rejected',
+        C: 'Completed',
+        E: 'Error'
+    };
+
+    const statusMessage = document.getElementById('statusMessage');
+    const imageContainer = document.getElementById('imageContainer');
+    const printImage = document.getElementById('printImage');
+
+    let pollTimer = null;
+
+    async function pollStatus() {
+        try {
+            const response = await fetch(pollUrl, {headers: {'Accept': 'application/json'}});
+            const data = await response.json();
+
+            if (!data.found) {
+                statusMessage.textContent = data.error || 'Print job not found';
+                clearInterval(pollTimer);
+                return;
+            }
+
+            const simple = SIMPLE_STATUS[data.status ? data.status[0] : ''] || data.status;
+            statusMessage.textContent = 'Job Status: ' + simple + ' (' + data.status + ')';
+
+            if (data.print) {
+                clearInterval(pollTimer);
+                printImage.src = printImageUrl;
+                imageContainer.style.display = 'block';
+            } else if (data.status && data.status[0] === 'R') {
+                statusMessage.textContent += ' - the print server rejected this job';
+                clearInterval(pollTimer);
+            } else if (data.status && data.status[0] === 'E') {
+                statusMessage.textContent += ' - an error occurred while printing';
+                clearInterval(pollTimer);
+            }
+        } catch (e) {
+            statusMessage.textContent = 'Could not reach the print server';
+        }
+    }
+
+    pollStatus();
+    pollTimer = setInterval(pollStatus, 3000);
+</script>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
