@@ -1,6 +1,7 @@
 package ca.hccis.squash.bo;
 
 import ca.hccis.squash.dao.ItemDAO;
+import ca.hccis.squash.entity.ClassAverageGrade;
 import ca.hccis.squash.entity.ItemTypeAverage;
 import ca.hccis.squash.util.CisUtilityFile;
 
@@ -28,5 +29,18 @@ public class ItemBO {
         CisUtilityFile.writeReportToFile("itemTypeAverageReport", itemTypeAverages);
 
         return itemTypeAverages;
+    }
+
+    /**
+     * Process the weighted average grade (0-100) for every class that has at least one
+     * marked gradable item. Used to populate the report card print request.
+     *
+     * @since 20261129
+     * @author TrenholmeC
+     */
+    public ArrayList<ClassAverageGrade> processAverageGradeByClassName() {
+
+        ItemDAO itemDAO = new ItemDAO();
+        return itemDAO.selectAverageGradeByClassName();
     }
 }

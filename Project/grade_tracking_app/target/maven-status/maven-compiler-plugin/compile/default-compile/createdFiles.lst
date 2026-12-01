@@ -1,3 +1,8 @@
+ca/hccis/squash/controllers/PrintController.class
+ca/hccis/squash/entity/ClassAverageGrade.class
 ca/hccis/squash/jpa/entity/Item.class
+ca/hccis/squash/rest/PrintService.class
+ca/hccis/squash/entity/PrintJob.class
 ca/hccis/squash/repositories/ItemRepository.class
 ca/hccis/squash/controllers/ItemController.class
+ca/hccis/squash/rest/PrintService$1.class

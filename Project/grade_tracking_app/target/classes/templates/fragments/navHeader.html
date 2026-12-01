@@ -32,6 +32,13 @@
                     <a th:href="@{/skillsassessmentsquashtechnical/list/edit}" class="accent navbar-item">List Edit</a>
                 </div>
             </div>
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a th:href="@{/print/reportCard}" href="/print/reportCard" class="accent navbar-link">Print</a>
+                <div class="accent-background navbar-dropdown">
+                    <a th:href="@{/print/reportCard}" class="accent navbar-item"
+                       th:text="#{label.print.reportCard}">Print Report Card</a>
+                </div>
+            </div>
             <div class="navbar-end">
                 <div class="navbar-item has-dropdown is-hoverable">
                     <a th:href="@{/report}" href="/about" class="accent navbar-link">Reports</a>

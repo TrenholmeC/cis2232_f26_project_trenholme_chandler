@@ -1,5 +1,6 @@
 package ca.hccis.squash.dao;
 
+import ca.hccis.squash.entity.ClassAverageGrade;
 import ca.hccis.squash.entity.ItemTypeAverage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -73,5 +74,43 @@ public class ItemDAO {
 
         }
         return itemTypeAverages;
+    }
+
+    /**
+     * Select the weighted average grade (0-100) per class name, based on marked gradable
+     * items (actScore <> -1). Each item's contribution is weighted by its weight column, so
+     * the average is sum(percent * weight) / sum(weight) for marked items. Classes with no
+     * marked items (and therefore no weight to divide by) are excluded from the result.
+     *
+     * @since 20261129
+     * @author TrenholmeC
+     */
+    public ArrayList<ClassAverageGrade> selectAverageGradeByClassName() {
+        ArrayList<ClassAverageGrade> classAverageGrades = null;
+
+        String sqlStatement = "select className, " +
+                "sum(case when actScore <> -1 then percent * weight else 0 end) / " +
+                "sum(case when actScore <> -1 then weight else 0 end) as averageGrade " +
+                "from item group by className " +
+                "having sum(case when actScore <> -1 then weight else 0 end) > 0";
+
+        try (PreparedStatement stmt = conn.prepareStatement(sqlStatement)) {
+
+            rs = stmt.executeQuery();
+
+            classAverageGrades = new ArrayList<>();
+
+            while (rs.next()) {
+                String className = rs.getString("className");
+                double averageGrade = rs.getDouble("averageGrade") * 100;
+                classAverageGrades.add(new ClassAverageGrade(className, averageGrade));
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+        }
+        return classAverageGrades;
     }
 }

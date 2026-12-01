@@ -5,11 +5,14 @@
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/BaseController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/ItemController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/PirateController.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/PrintController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/ReportController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/controllers/SkillsAssessmentSquashTechnicalController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/dao/ItemDAO.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/dao/SkillsAssessmentSquashTechnicalDAO.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/ClassAverageGrade.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/ItemTypeAverage.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/PrintJob.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/ReportItem.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/ReportSquash.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/entity/SkillsAssessmentSquashTechnicalDto.java
@@ -24,6 +27,7 @@
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/repositories/CodeValueRepository.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/repositories/ItemRepository.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/repositories/SkillsAssessmentSquashTechnicalRepository.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/rest/PrintService.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/rest/SkillsAssessmentSquashTechnicalService.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/rest/TestSecureRestController.java
 /home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/main/java/ca/hccis/squash/security/SecurityConfig.java
