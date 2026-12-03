@@ -1,0 +1,35 @@
+type Item {
+  id: Int
+  dueDate: String
+  maxScore: Float
+  actScore: Float
+  weight: Float
+  name: String
+  className: String
+  priority: String
+  type: String
+  percent: Float
+}
+
+input ItemInput {
+  dueDate: String!
+  maxScore: Float
+  actScore: Float
+  weight: Float
+  name: String!
+  className: String!
+  priority: String!
+  type: String!
+}
+
+type Query {
+  items: [Item!]!
+  itemById(id: Int!): Item
+  findByClassName(className: String!): [Item!]!
+}
+
+type Mutation {
+  createItem(input: ItemInput!): Item!
+  updateItem(id: Int!, input: ItemInput!): Item!
+  deleteItem(id: Int!): Boolean!
+}

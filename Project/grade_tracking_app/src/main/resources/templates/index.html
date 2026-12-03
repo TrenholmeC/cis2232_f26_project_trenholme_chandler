@@ -9,30 +9,27 @@
 
 <!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
 <div style="width:600px; height:350px;">
-    <canvas id="assessmentChart"></canvas>
+    <canvas id="itemChart"></canvas>
 </div>
 
 <script th:inline="javascript">
-    const assessmentData = [[${assessments}]]; //Note possible syntax warning issue but functions correctly.
-    console.log('Assessment Data:', assessmentData);
+    const itemData = [[${items}]]; //Note possible syntax warning issue but functions correctly.
+    console.log('Item Data:', itemData);
 
-    const athleteNames = assessmentData.map(item => item.athleteName);
+    const itemNames = itemData.map(item => item.name);
+    const maxScores = itemData.map(item => item.maxScore);
+    const actScores = itemData.map(item => item.actScore);
 
-    //const forehandDrives = [1,2,3];
-    const forehandDrives = assessmentData.map(item => item.forehandDrives);
-    const technicalScores = assessmentData.map(item => item.technicalScore);
-
-    const ctx = document.getElementById('assessmentChart');
+    const ctx = document.getElementById('itemChart');
 
     new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: athleteNames,
+            labels: itemNames,
             datasets: [{
-                label: 'FH Drives',
-                data: forehandDrives,
+                label: 'Max Score',
+                data: maxScores,
                 borderWidth: 1,
-                // --- ADD TRENDLINE CONFIG HERE ---
                 trendlineLinear: {
                     style: 'rgba(255, 99, 132, .8)',
                     lineStyle: 'solid', // "solid", "dashed"
@@ -40,10 +37,9 @@
                 }
             },
                 {
-                    label: 'Technical Score',
-                    data: technicalScores,
+                    label: 'Actual Score',
+                    data: actScores,
                     borderWidth: 1,
-                    // --- ADD TRENDLINE CONFIG HERE ---
                     trendlineLinear: {
                         style: 'rgba(255, 99, 132, .8)',
                         lineStyle: 'solid', // "solid", "dashed"

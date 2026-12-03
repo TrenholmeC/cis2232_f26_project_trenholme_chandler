@@ -28,12 +28,15 @@ label{
     margin-right:8px
 }
 
-/*Make body height 100% so that footer stays at the bottom and position relative to the footer*/
+/*Flex column layout so the footer is pushed to the bottom of the viewport on short
+pages, while still flowing after the content normally on tall pages.*/
 body {
     position: relative;
     height: 100%;
     min-height: 100vh;
     background: var(--main-color-light);
+    display: flex;
+    flex-direction: column;
 }
 
 th,tr,td{
@@ -108,13 +111,12 @@ table{
 }
 
 .ftr {
-    margin-top: 50px;
+    margin-top: auto;
     padding: 20px;
     background: var(--main-color-dark);
     color: var(--main-color-text);
-    bottom: 0;
-    /*    position:absolute;*/
-    width:100%
+    width:100%;
+    flex-shrink: 0;
 }
 
 .vert-align {

@@ -1,2 +1,2 @@
-/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/test/java/ca/hccis/squash/bo/SkillsAssessmentSquashTechnicalBOTest.java
-/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/test/java/ca/hccis/squash/rest/SkillsAssessmentSquashTechnicalServiceTest.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/test/java/ca/hccis/gradetracker/bo/ItemValidationBOTest.java
+/home/lpt4/project/cis2232_f26_project_trenholme_chandler/Project/grade_tracking_app/src/test/java/ca/hccis/gradetracker/rest/ItemServiceTest.java

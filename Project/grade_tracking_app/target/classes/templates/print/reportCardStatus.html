@@ -13,7 +13,9 @@
 
     <div id="imageContainer" style="display:none">
         <p>Print confirmed!</p>
-        <img id="printImage" style="max-width:100%;border:1px solid #ccc"/>
+        <p id="imageLoadingMessage">Downloading confirmation photo&hellip; this can take a while, it's a large image.</p>
+        <div id="imageSpinner" class="loader" style="width:3em;height:3em;margin:24px auto"></div>
+        <img id="printImage" style="max-width:100%;border:1px solid #ccc;display:none"/>
     </div>
 
     <p>
@@ -36,8 +38,40 @@
     const statusMessage = document.getElementById('statusMessage');
     const imageContainer = document.getElementById('imageContainer');
     const printImage = document.getElementById('printImage');
+    const imageLoadingMessage = document.getElementById('imageLoadingMessage');
+    const imageSpinner = document.getElementById('imageSpinner');
 
     let pollTimer = null;
+
+    const MAX_IMAGE_RETRIES = 10;
+    let imageRetries = 0;
+
+    function loadImage() {
+        // The confirmation photo is a large (10+ MB) full-resolution camera image, so the
+        // first download from the print server can take a while - keep the spinner/message
+        // up until it actually loads instead of leaving a collapsed, broken-looking <img>.
+        printImage.onload = () => {
+            imageLoadingMessage.style.display = 'none';
+            imageSpinner.style.display = 'none';
+            printImage.style.display = '';
+        };
+        // The remote print server can flip "print" to true slightly before the
+        // confirmation image is actually readable at /uploads, so the first load
+        // can 404. Retry a few times with a short delay before giving up.
+        printImage.onerror = () => {
+            imageRetries++;
+            if (imageRetries > MAX_IMAGE_RETRIES) {
+                printImage.onerror = null;
+                imageSpinner.style.display = 'none';
+                imageLoadingMessage.textContent = 'Print confirmed, but the confirmation image could not be loaded';
+                return;
+            }
+            setTimeout(() => {
+                printImage.src = printImageUrl + '?retry=' + imageRetries;
+            }, 1000);
+        };
+        printImage.src = printImageUrl;
+    }
 
     async function pollStatus() {
         try {
@@ -55,7 +89,7 @@
 
             if (data.print) {
                 clearInterval(pollTimer);
-                printImage.src = printImageUrl;
+                loadImage();
                 imageContainer.style.display = 'block';
             } else if (data.status && data.status[0] === 'R') {
                 statusMessage.textContent += ' - the print server rejected this job';

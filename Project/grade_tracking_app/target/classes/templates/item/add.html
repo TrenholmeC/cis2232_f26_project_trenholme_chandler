@@ -9,6 +9,10 @@
             <h2 class="title is-2" th:if="${item.id != null}" th:text="#{label.edit.item}">label Edit</h2>
             <h2 class="title is-2" th:if="${item.id == null}" th:text="#{label.add.item}">label Add</h2>
 
+            <ul class="cd" th:if="${businessValidationErrors != null and !businessValidationErrors.isEmpty()}">
+                <li th:each="err : ${businessValidationErrors}" th:text="${err}"></li>
+            </ul>
+
             <form th:action="@{/item/submit}" th:object="${item}" method="post" class="wbb" style="display:inline-block;text-align:left!important">
 
                 <!-- Hidden ID field -->

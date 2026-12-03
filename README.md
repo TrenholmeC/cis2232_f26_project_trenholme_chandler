@@ -56,3 +56,7 @@ Item Type Average Report:
 Achieved Class Weight vs Current Average
 
 3 Largest or 3 Smallest Marks of a Class
+
+## APIs
+
+See [API.md in the Project Folder](./Project/grade_tracking_app/API.md) for information on APIs.

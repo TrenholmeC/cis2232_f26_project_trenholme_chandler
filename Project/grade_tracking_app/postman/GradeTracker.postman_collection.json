@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Grade Tracking App API",
+    "description": "REST, GraphQL, and OAuth2-secured requests for the gradable Item API (Sprint 4 - Work Item 7). Set the collection variable 'baseUrl' if the app is not running on localhost:8080, and 'googleIdToken' for the secured request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "itemId", "value": "1" },
+    { "key": "googleIdToken", "value": "PASTE_GOOGLE_ID_TOKEN_HERE" }
+  ],
+  "item": [
+    {
+      "name": "REST - Items",
+      "item": [
+        {
+          "name": "Get All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Get Item By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items/{{itemId}}", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items", "{{itemId}}"] }
+          }
+        },
+        {
+          "name": "Create Item (valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2026-12-15\",\n  \"maxScore\": 100,\n  \"actScore\": 92,\n  \"weight\": 0.2,\n  \"name\": \"Final Exam\",\n  \"className\": \"CIS-2232 Capstone\",\n  \"priority\": \"HIGH\",\n  \"type\": \"EXAM\",\n  \"percent\": 0.92\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Create Item (invalid - malformed due date, expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"not-a-date\",\n  \"maxScore\": 100,\n  \"actScore\": 92,\n  \"weight\": 0.2,\n  \"name\": \"Final Exam\",\n  \"className\": \"CIS-2232 Capstone\",\n  \"priority\": \"HIGH\",\n  \"type\": \"EXAM\",\n  \"percent\": 0.92\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Create Item (invalid - missing required field, expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2026-12-15\",\n  \"maxScore\": 100,\n  \"actScore\": 92,\n  \"weight\": 0.2,\n  \"priority\": \"HIGH\",\n  \"type\": \"EXAM\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Create Item (invalid - Sprint 5 rule: grade before due date, expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2099-01-01\",\n  \"maxScore\": 100,\n  \"actScore\": 90,\n  \"weight\": 0.2,\n  \"name\": \"Future Final\",\n  \"className\": \"CIS-2232 Capstone\",\n  \"priority\": \"HIGH\",\n  \"type\": \"EXAM\",\n  \"percent\": 0.9\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Create Item (invalid - Sprint 5 rule: actScore exceeds maxScore, expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2026-09-01\",\n  \"maxScore\": 50,\n  \"actScore\": 75,\n  \"weight\": 0.2,\n  \"name\": \"Overscored Item\",\n  \"className\": \"CIS-2232 Capstone\",\n  \"priority\": \"HIGH\",\n  \"type\": \"QUIZ\",\n  \"percent\": 1.0\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items"] }
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2026-12-15\",\n  \"maxScore\": 100,\n  \"actScore\": 95,\n  \"weight\": 0.2,\n  \"name\": \"Final Exam\",\n  \"className\": \"CIS-2232 Capstone\",\n  \"priority\": \"HIGH\",\n  \"type\": \"EXAM\",\n  \"percent\": 0.95\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items/{{itemId}}", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items", "{{itemId}}"] }
+          }
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/ItemService/v1/items/{{itemId}}", "host": ["{{baseUrl}}"], "path": ["api", "ItemService", "v1", "items", "{{itemId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL - Items",
+      "item": [
+        {
+          "name": "Query - All Items",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { items { id name className dueDate percent } }\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] }
+          }
+        },
+        {
+          "name": "Mutation - Create Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: ItemInput!) { createItem(input: $input) { id name percent } }\",\n  \"variables\": {\n    \"input\": {\n      \"dueDate\": \"2026-12-15\",\n      \"maxScore\": 100,\n      \"actScore\": 92,\n      \"weight\": 0.2,\n      \"name\": \"Final Exam\",\n      \"className\": \"CIS-2232 Capstone\",\n      \"priority\": \"HIGH\",\n      \"type\": \"EXAM\"\n    }\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] }
+          }
+        },
+        {
+          "name": "Mutation - Create Item (invalid - Sprint 5 rule: grade before due date)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: ItemInput!) { createItem(input: $input) { id } }\",\n  \"variables\": {\n    \"input\": {\n      \"dueDate\": \"2099-01-01\",\n      \"maxScore\": 100,\n      \"actScore\": 90,\n      \"weight\": 0.2,\n      \"name\": \"Future Final\",\n      \"className\": \"CIS-2232 Capstone\",\n      \"priority\": \"HIGH\",\n      \"type\": \"EXAM\"\n    }\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OAuth2 Secured",
+      "item": [
+        {
+          "name": "Get User Profile (requires Google ID token)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{googleIdToken}}" }],
+            "url": { "raw": "{{baseUrl}}/apisecure/v1/user-profile", "host": ["{{baseUrl}}"], "path": ["apisecure", "v1", "user-profile"] }
+          }
+        },
+        {
+          "name": "Get User Profile - no token (expect 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/apisecure/v1/user-profile", "host": ["{{baseUrl}}"], "path": ["apisecure", "v1", "user-profile"] }
+          }
+        }
+      ]
+    }
+  ]
+}

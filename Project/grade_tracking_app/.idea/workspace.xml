@@ -4,7 +4,70 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b89a2cd4-5fc3-4077-b552-d4f5b15babc9" name="Changes" comment="" />
+    <list default="true" id="b89a2cd4-5fc3-4077-b552-d4f5b15babc9" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/META-INF/persistence.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/META-INF/persistence.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/TheApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/bo/ItemBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/bo/SkillsAssessmentSquashTechnicalBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/bo/SkillsAssessmentSquashTechnicalValidationBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/BaseController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/ItemController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/PirateController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/PrintController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/ReportController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/controllers/SkillsAssessmentSquashTechnicalController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/dao/ItemDAO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/dao/SkillsAssessmentSquashTechnicalDAO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/ClassAverageGrade.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/ItemTypeAverage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/PrintJob.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/ReportItem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/ReportSquash.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/SkillsAssessmentSquashTechnicalDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/entity/Translate.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/exception/AllAttributesNeededException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/graphql/SkillsAssessmentSquashTechnicalGraphQLController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/graphql/SkillsAssessmentSquashTechnicalInput.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/jpa/entity/CodeValue.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/jpa/entity/CodeValueId.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/jpa/entity/Item.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/jpa/entity/SkillsAssessmentSquashTechnical.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/repositories/CodeValueRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/repositories/ItemRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/repositories/SkillsAssessmentSquashTechnicalRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/rest/PrintService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/rest/SkillsAssessmentSquashTechnicalService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/rest/TestSecureRestController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/security/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/security/SecurityHelper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/util/CisUtility.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/util/CisUtilityFile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/util/CisUtilityNetwork.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/util/DatabaseUtility.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ca/hccis/squash/util/Utility.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/mysql/createDatabase.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/db/mysql/createDatabase.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/mysql/createDatabaseSample.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/graphql/skillsAssessment.graphqls" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/messages.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/messages.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/styles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/fragments/navHeader.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/fragments/navHeader.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/pirate/translate.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/print/reportCardStatus.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/print/reportCardStatus.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/report/reportSquashName.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/report/reportSquashScore.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/skillsassessmentsquashtechnical/add.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/skillsassessmentsquashtechnical/list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/skillsassessmentsquashtechnical/listedit.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/ca/hccis/squash/bo/SkillsAssessmentSquashTechnicalBOTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/ca/hccis/squash/rest/SkillsAssessmentSquashTechnicalServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/db/mysql/createDatabase.sql" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/db/mysql/createDatabase.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/messages.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/print/reportCardStatus.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/templates/print/reportCardStatus.html" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -84,6 +147,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.TheApplication.executor": "Run",
+    "Application.ca.hccis.gradetracker.TheApplication.executor": "Run",
     "Database Script.createDatabase1.sql.executor": "Run",
     "JUnit.SkillsAssessmentSquashTechnicalServiceTest.executor": "Run",
     "Maven.squash_skills [package].executor": "Run",
@@ -137,13 +201,26 @@
       <recent name="C:\Bitbucket\cis2232_20252026_project_maclean_bj_squash\Project\squash_skills_tracker\src\main\java\ca" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TheApplication">
+  <component name="RunManager" selected="Application.ca.hccis.gradetracker.TheApplication">
     <configuration name="TheApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="ca.hccis.squash.TheApplication" />
       <module name="squash_skills" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="ca.hccis.squash.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ca.hccis.gradetracker.TheApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ca.hccis.gradetracker.TheApplication" />
+      <module name="squash_skills" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ca.hccis.gradetracker.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -181,24 +258,17 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.ca.hccis.gradetracker.TheApplication" />
       <item itemvalue="Application.TheApplication" />
-      <item itemvalue="Database Script.createDatabase1.sql" />
       <item itemvalue="JUnit.SkillsAssessmentSquashTechnicalServiceTest" />
-      <item itemvalue="Spring Boot.TheApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ca.hccis.gradetracker.TheApplication" />
         <item itemvalue="Application.TheApplication" />
         <item itemvalue="JUnit.SkillsAssessmentSquashTechnicalServiceTest" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-cffe25b9f5b3-intellij.indexing.shared.core-IU-253.28294.334" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

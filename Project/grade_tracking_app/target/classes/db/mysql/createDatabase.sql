@@ -1,8 +1,3 @@
-# For hccis.ca version of the database
-# DROP DATABASE IF EXISTS bjmac_squash_skills_w26;
-# CREATE DATABASE bjmac_squash_skills_w26;
-# use bjmac_squash_skills_w26;
-
 #For localhost
 DROP DATABASE IF EXISTS cis2232_CT_grade_tracker;
 CREATE DATABASE cis2232_CT_grade_tracker;
@@ -59,13 +54,6 @@ VALUES
     ('2026-11-06', 100, -1, 0.25, 'Final Exam', 'CIS-2234 Operating Systems', 'HIGH', 'EXAM', -1),
     ('2026-11-10', 100, 88, 0.25, 'Final Project - Mini OS', 'CIS-2234 Operating Systems', 'HIGH', 'PROJECT', 0.88);
 
-# ALTER TABLE SkillsAssessmentSquashTechnical
-#     ADD PRIMARY KEY (id);
-# ALTER TABLE SkillsAssessmentSquashTechnical
-#     MODIFY id int(4) NOT NULL AUTO_INCREMENT COMMENT 'This is the primary key',
-#     AUTO_INCREMENT = 1;
-
-
 # CREATE TABLE CodeType (codeTypeId int(3) COMMENT 'This is the primary key for code types',
 #                        englishDescription varchar(100) NOT NULL COMMENT 'English description',
 #                        frenchDescription varchar(100) DEFAULT NULL COMMENT 'French description',
@@ -81,7 +69,7 @@ VALUES
 # INSERT INTO CodeType (CodeTypeId, englishDescription, frenchDescription, createdDateTime, createdUserId, updatedDateTime, updatedUserId) VALUES
 #     (1, 'User Types', 'User Types FR', sysdate(), '', CURRENT_TIMESTAMP, '');
 # INSERT INTO CodeType (CodeTypeId, englishDescription, frenchDescription, createdDateTime, createdUserId, updatedDateTime, updatedUserId) VALUES
-#     (2, 'Squash Technical Types', 'Squash Technical Types FR', sysdate(), '', CURRENT_TIMESTAMP, '');
+#     (2, 'Item Types', 'Item Types FR', sysdate(), '', CURRENT_TIMESTAMP, '');
 #
 #
 #
@@ -107,8 +95,8 @@ VALUES
 # INSERT INTO CodeValue (codeTypeId, codeValueSequence, englishDescription, englishDescriptionShort, frenchDescription, frenchDescriptionShort, createdDateTime, createdUserId, updatedDateTime, updatedUserId) VALUES
 #     (1, 2, 'Admin', 'Admin', 'Admin', 'Admin', '2015-10-25 18:44:37', 'admin', '2015-10-25 18:44:37', 'admin');
 # INSERT INTO CodeValue (codeTypeId, codeValueSequence, englishDescription, englishDescriptionShort, frenchDescription, frenchDescriptionShort, createdDateTime, createdUserId, updatedDateTime, updatedUserId) VALUES
-#     (2, 1, 'Forehand Drives', 'FH Drives', 'Forehand DrivesFR', 'FH DrivesFR', '2024-09-13 18:44:37', 'admin', '2024-09-13 18:44:37', 'admin');
+#     (2, 1, 'Assignment', 'Assignment', 'AssignmentFR', 'AssignmentFR', '2024-09-13 18:44:37', 'admin', '2024-09-13 18:44:37', 'admin');
 # INSERT INTO CodeValue (codeTypeId, codeValueSequence, englishDescription, englishDescriptionShort, frenchDescription, frenchDescriptionShort, createdDateTime, createdUserId, updatedDateTime, updatedUserId) VALUES
-#     (2, 2, 'Backhand Drives', 'BH Drives', 'Backhand DrivesFR', 'BH DrivesFR', '2024-09-13 18:44:37', 'admin', '2024-09-13 18:44:37', 'admin');
+#     (2, 2, 'Quiz', 'Quiz', 'QuizFR', 'QuizFR', '2024-09-13 18:44:37', 'admin', '2024-09-13 18:44:37', 'admin');
 #
 
